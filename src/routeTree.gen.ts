@@ -9,8 +9,50 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as YieldRouteImport } from './routes/yield'
+import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as LearningRouteImport } from './routes/learning'
+import { Route as IrrigationRouteImport } from './routes/irrigation'
+import { Route as FarmMapRouteImport } from './routes/farm-map'
+import { Route as DronesRouteImport } from './routes/drones'
+import { Route as CropHealthRouteImport } from './routes/crop-health'
 import { Route as IndexRouteImport } from './routes/index'
 
+const YieldRoute = YieldRouteImport.update({
+  id: '/yield',
+  path: '/yield',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketplaceRoute = MarketplaceRouteImport.update({
+  id: '/marketplace',
+  path: '/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearningRoute = LearningRouteImport.update({
+  id: '/learning',
+  path: '/learning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IrrigationRoute = IrrigationRouteImport.update({
+  id: '/irrigation',
+  path: '/irrigation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FarmMapRoute = FarmMapRouteImport.update({
+  id: '/farm-map',
+  path: '/farm-map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DronesRoute = DronesRouteImport.update({
+  id: '/drones',
+  path: '/drones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CropHealthRoute = CropHealthRouteImport.update({
+  id: '/crop-health',
+  path: '/crop-health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +61,130 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/crop-health': typeof CropHealthRoute
+  '/drones': typeof DronesRoute
+  '/farm-map': typeof FarmMapRoute
+  '/irrigation': typeof IrrigationRoute
+  '/learning': typeof LearningRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/yield': typeof YieldRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/crop-health': typeof CropHealthRoute
+  '/drones': typeof DronesRoute
+  '/farm-map': typeof FarmMapRoute
+  '/irrigation': typeof IrrigationRoute
+  '/learning': typeof LearningRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/yield': typeof YieldRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/crop-health': typeof CropHealthRoute
+  '/drones': typeof DronesRoute
+  '/farm-map': typeof FarmMapRoute
+  '/irrigation': typeof IrrigationRoute
+  '/learning': typeof LearningRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/yield': typeof YieldRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/crop-health'
+    | '/drones'
+    | '/farm-map'
+    | '/irrigation'
+    | '/learning'
+    | '/marketplace'
+    | '/yield'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/crop-health'
+    | '/drones'
+    | '/farm-map'
+    | '/irrigation'
+    | '/learning'
+    | '/marketplace'
+    | '/yield'
+  id:
+    | '__root__'
+    | '/'
+    | '/crop-health'
+    | '/drones'
+    | '/farm-map'
+    | '/irrigation'
+    | '/learning'
+    | '/marketplace'
+    | '/yield'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CropHealthRoute: typeof CropHealthRoute
+  DronesRoute: typeof DronesRoute
+  FarmMapRoute: typeof FarmMapRoute
+  IrrigationRoute: typeof IrrigationRoute
+  LearningRoute: typeof LearningRoute
+  MarketplaceRoute: typeof MarketplaceRoute
+  YieldRoute: typeof YieldRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/yield': {
+      id: '/yield'
+      path: '/yield'
+      fullPath: '/yield'
+      preLoaderRoute: typeof YieldRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketplace': {
+      id: '/marketplace'
+      path: '/marketplace'
+      fullPath: '/marketplace'
+      preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning': {
+      id: '/learning'
+      path: '/learning'
+      fullPath: '/learning'
+      preLoaderRoute: typeof LearningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/irrigation': {
+      id: '/irrigation'
+      path: '/irrigation'
+      fullPath: '/irrigation'
+      preLoaderRoute: typeof IrrigationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/farm-map': {
+      id: '/farm-map'
+      path: '/farm-map'
+      fullPath: '/farm-map'
+      preLoaderRoute: typeof FarmMapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/drones': {
+      id: '/drones'
+      path: '/drones'
+      fullPath: '/drones'
+      preLoaderRoute: typeof DronesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/crop-health': {
+      id: '/crop-health'
+      path: '/crop-health'
+      fullPath: '/crop-health'
+      preLoaderRoute: typeof CropHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +197,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CropHealthRoute: CropHealthRoute,
+  DronesRoute: DronesRoute,
+  FarmMapRoute: FarmMapRoute,
+  IrrigationRoute: IrrigationRoute,
+  LearningRoute: LearningRoute,
+  MarketplaceRoute: MarketplaceRoute,
+  YieldRoute: YieldRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
