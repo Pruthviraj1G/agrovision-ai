@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Panel, PanelHeader, PageHeader, Stat } from "@/components/Card";
+import { LocalizedPage } from "@/lib/i18n";
 import { Droplets, Power, Plus, Minus, Waves } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, ResponsiveContainer, CartesianGrid, Tooltip } from "recharts";
 
@@ -27,6 +28,7 @@ const ZONES = [
 
 function Irrigation() {
   return (
+    <LocalizedPage>
     <div className="space-y-8">
       <PageHeader
         eyebrow="स्मार्ट सिंचाई"
@@ -104,5 +106,6 @@ function Irrigation() {
         </div>
       </Panel>
     </div>
+    </LocalizedPage>
   );
 }

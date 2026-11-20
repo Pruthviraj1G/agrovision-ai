@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Panel, PageHeader } from "@/components/Card";
+import { LocalizedPage } from "@/lib/i18n";
 import { Star, MapPin, ArrowUpRight } from "lucide-react";
 
 export const Route = createFileRoute("/marketplace")({
@@ -32,6 +33,7 @@ const LISTINGS = [
 
 function Marketplace() {
   return (
+    <LocalizedPage>
     <div className="space-y-8">
       <PageHeader
         eyebrow="बाज़ार · Marketplace"
@@ -82,5 +84,6 @@ function Marketplace() {
         ))}
       </div>
     </div>
+    </LocalizedPage>
   );
 }

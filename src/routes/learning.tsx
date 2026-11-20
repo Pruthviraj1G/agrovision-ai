@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Panel, PageHeader } from "@/components/Card";
+import { LocalizedPage } from "@/lib/i18n";
 import { PlayCircle, FileText, Award, ArrowUpRight } from "lucide-react";
 
 export const Route = createFileRoute("/learning")({
@@ -28,6 +29,7 @@ const VIDEOS = [
 
 function Learning() {
   return (
+    <LocalizedPage>
     <div className="space-y-8">
       <PageHeader
         eyebrow="शिक्षा व सरकारी योजना"
@@ -84,5 +86,6 @@ function Learning() {
         </div>
       </Panel>
     </div>
+    </LocalizedPage>
   );
 }

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Panel, PanelHeader, PageHeader } from "@/components/Card";
+import { LocalizedPage } from "@/lib/i18n";
 import { Upload, Camera, CheckCircle2, AlertTriangle, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/crop-health")({
@@ -22,6 +23,7 @@ const RECENT = [
 
 function CropHealth() {
   return (
+    <LocalizedPage>
     <div className="space-y-8">
       <PageHeader
         eyebrow="फसल स्वास्थ्य"
@@ -113,5 +115,6 @@ function CropHealth() {
         </div>
       </Panel>
     </div>
+    </LocalizedPage>
   );
 }

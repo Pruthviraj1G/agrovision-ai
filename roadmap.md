@@ -1,0 +1,2 @@
+- [x] Translate visible app text in English, Hindi, and Marathi; remember the selected language.
+- [ ] Add AgroVision sign-in and signup, saving each farmer's profile details with their account.

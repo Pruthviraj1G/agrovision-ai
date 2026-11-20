@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Panel, PanelHeader, PageHeader, Stat } from "@/components/Card";
+import { LocalizedPage } from "@/lib/i18n";
 import ndviFarm from "@/assets/ndvi-farm.jpg";
 import {
   AreaChart, Area, BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, CartesianGrid,
@@ -31,6 +32,7 @@ const water = [
 
 function Dashboard() {
   return (
+    <LocalizedPage>
     <div className="space-y-8">
       <PageHeader
         eyebrow="नमस्ते राज • Plot #042 • Nashik"
@@ -273,5 +275,6 @@ function Dashboard() {
         </div>
       </Panel>
     </div>
+    </LocalizedPage>
   );
 }

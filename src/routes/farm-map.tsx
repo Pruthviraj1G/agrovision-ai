@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Panel, PanelHeader, PageHeader, Stat } from "@/components/Card";
+import { LocalizedPage } from "@/lib/i18n";
 import ndviFarm from "@/assets/ndvi-farm.jpg";
 import { Pencil, Ruler, MapPin, Layers } from "lucide-react";
 
@@ -22,6 +23,7 @@ const ZONES = [
 
 function FarmMap() {
   return (
+    <LocalizedPage>
     <div className="space-y-8">
       <PageHeader
         eyebrow="खेत नक्शा · GPS"
@@ -77,5 +79,6 @@ function FarmMap() {
         </Panel>
       </div>
     </div>
+    </LocalizedPage>
   );
 }

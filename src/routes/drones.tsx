@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Panel, PanelHeader, PageHeader, Stat } from "@/components/Card";
+import { LocalizedPage } from "@/lib/i18n";
 import ndviFarm from "@/assets/ndvi-farm.jpg";
 import { Battery, MapPin, Plane, Play, SprayCan } from "lucide-react";
 
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/drones")({
 
 function Drones() {
   return (
+    <LocalizedPage>
     <div className="space-y-8">
       <PageHeader
         eyebrow="ड्रोन निगरानी"
@@ -99,5 +101,6 @@ function Drones() {
         </div>
       </div>
     </div>
+    </LocalizedPage>
   );
 }

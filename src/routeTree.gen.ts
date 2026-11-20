@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as YieldRouteImport } from './routes/yield'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as LearningRouteImport } from './routes/learning'
 import { Route as IrrigationRouteImport } from './routes/irrigation'
 import { Route as FarmMapRouteImport } from './routes/farm-map'
@@ -26,6 +27,11 @@ const YieldRoute = YieldRouteImport.update({
 const MarketplaceRoute = MarketplaceRouteImport.update({
   id: '/marketplace',
   path: '/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearningRoute = LearningRouteImport.update({
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/farm-map': typeof FarmMapRoute
   '/irrigation': typeof IrrigationRoute
   '/learning': typeof LearningRoute
+  '/login': typeof LoginRoute
   '/marketplace': typeof MarketplaceRoute
   '/yield': typeof YieldRoute
 }
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/farm-map': typeof FarmMapRoute
   '/irrigation': typeof IrrigationRoute
   '/learning': typeof LearningRoute
+  '/login': typeof LoginRoute
   '/marketplace': typeof MarketplaceRoute
   '/yield': typeof YieldRoute
 }
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/farm-map': typeof FarmMapRoute
   '/irrigation': typeof IrrigationRoute
   '/learning': typeof LearningRoute
+  '/login': typeof LoginRoute
   '/marketplace': typeof MarketplaceRoute
   '/yield': typeof YieldRoute
 }
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/farm-map'
     | '/irrigation'
     | '/learning'
+    | '/login'
     | '/marketplace'
     | '/yield'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/farm-map'
     | '/irrigation'
     | '/learning'
+    | '/login'
     | '/marketplace'
     | '/yield'
   id:
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/farm-map'
     | '/irrigation'
     | '/learning'
+    | '/login'
     | '/marketplace'
     | '/yield'
   fileRoutesById: FileRoutesById
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   FarmMapRoute: typeof FarmMapRoute
   IrrigationRoute: typeof IrrigationRoute
   LearningRoute: typeof LearningRoute
+  LoginRoute: typeof LoginRoute
   MarketplaceRoute: typeof MarketplaceRoute
   YieldRoute: typeof YieldRoute
 }
@@ -148,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/marketplace'
       fullPath: '/marketplace'
       preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learning': {
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   FarmMapRoute: FarmMapRoute,
   IrrigationRoute: IrrigationRoute,
   LearningRoute: LearningRoute,
+  LoginRoute: LoginRoute,
   MarketplaceRoute: MarketplaceRoute,
   YieldRoute: YieldRoute,
 }

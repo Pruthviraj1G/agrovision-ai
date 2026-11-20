@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Panel, PanelHeader, PageHeader, Stat } from "@/components/Card";
+import { LocalizedPage } from "@/lib/i18n";
 import { LineChart, Line, XAxis, YAxis, ResponsiveContainer, CartesianGrid, Tooltip, Legend } from "recharts";
 import { Wheat, Calendar, Droplets, Sparkles } from "lucide-react";
 
@@ -27,6 +28,7 @@ const series = [
 
 function Yield() {
   return (
+    <LocalizedPage>
     <div className="space-y-8">
       <PageHeader
         eyebrow="पैदावार पूर्वानुमान"
@@ -108,5 +110,6 @@ function Yield() {
         </Panel>
       </div>
     </div>
+    </LocalizedPage>
   );
 }

@@ -1,11 +1,29 @@
-import { cloneElement, isValidElement, type ReactNode } from "react";
+import { cloneElement, createContext, isValidElement, useContext, type ReactNode } from "react";
 
 export type AppLanguage = "en" | "hi" | "mr";
+
+const LanguageContext = createContext<AppLanguage>("en");
+
+export function LanguageProvider({
+  language,
+  children,
+}: {
+  language: AppLanguage;
+  children: ReactNode;
+}) {
+  return <LanguageContext.Provider value={language}>{children}</LanguageContext.Provider>;
+}
+
+export function LocalizedPage({ children }: { children: ReactNode }) {
+  const language = useContext(LanguageContext);
+  return <LocalizedContent language={language}>{children}</LocalizedContent>;
+}
 
 const TRANSLATIONS: Record<string, readonly [string, string]> = {
   "Dashboard": ["डैशबोर्ड", "डॅशबोर्ड"],
   "Crop Health": ["फसल स्वास्थ्य", "पीक आरोग्य"],
   "Smart Water": ["स्मार्ट सिंचाई", "स्मार्ट सिंचन"],
+  "Smart irrigation": ["स्मार्ट सिंचाई", "स्मार्ट सिंचन"],
   "Drone Ops": ["ड्रोन संचालन", "ड्रोन संचालन"],
   "Farm Map": ["खेत का नक्शा", "शेताचा नकाशा"],
   "Yield Forecast": ["उपज का अनुमान", "उत्पन्नाचा अंदाज"],
@@ -103,12 +121,69 @@ const TRANSLATIONS: Record<string, readonly [string, string]> = {
   "Page not found": ["पेज नहीं मिला", "पृष्ठ सापडले नाही"], "The page you're looking for doesn't exist or has been moved.": ["यह पेज मौजूद नहीं है या कहीं और स्थानांतरित किया गया है।", "हे पृष्ठ उपलब्ध नाही किंवा दुसरीकडे हलवले आहे."], "Go home": ["मुख्य पेज पर जाएँ", "मुख्य पृष्ठावर जा"], "This page didn't load": ["यह पेज लोड नहीं हुआ", "हे पृष्ठ उघडले नाही"], "Something went wrong on our end. You can try refreshing or head back home.": ["कुछ गड़बड़ हुई। दोबारा कोशिश करें या मुख्य पेज पर जाएँ।", "काहीतरी चूक झाली. पुन्हा प्रयत्न करा किंवा मुख्य पृष्ठावर जा."], "Try again": ["फिर कोशिश करें", "पुन्हा प्रयत्न करा"],
 };
 
+const ENGLISH_TRANSLATIONS: Record<string, string> = {
+  "कृषि दृष्टि • v1.0": "AgroVision • v1.0",
+  "नमस्ते राज • Plot #042 • Nashik": "Hello Raj • Plot #042 • Nashik",
+  "मध्य क्षेत्र • Wheat · 4.2 acres · Last scan 4m ago": "Central sector • Wheat · 4.2 acres · Last scan 4m ago",
+  "कृषि AI Assistant": "AgroVision AI assistant",
+  "मिट्टी की नमी": "Soil moisture",
+  "जल उपयोग": "Water use",
+  "मौसम": "Weather",
+  "पैदावार पूर्वानुमान": "Yield forecast",
+  "कीट अलर्ट": "Pest alerts",
+  "गतिविधि सारांश": "Activity summary",
+  "फसल स्वास्थ्य": "Crop health",
+  "स्मार्ट सिंचाई": "Smart irrigation",
+  "ड्रोन निगरानी": "Drone monitoring",
+  "खेत नक्शा · GPS": "Farm map · GPS",
+  "मार्ग योजना": "Route planning",
+  "सीमा निर्धारित करें": "Set threshold",
+  "सीमा निगरानी": "Boundary monitoring",
+  "क्षेत्र निगरानी": "Zone monitoring",
+  "लाइव सेंसर": "Live sensors",
+  "सरकारी योजनाएँ": "Government schemes",
+  "वीडियो ट्यूटोरियल": "Video tutorials",
+  "बाज़ार · Marketplace": "Marketplace",
+  "शिक्षा व सरकारी योजना": "Learning and government schemes",
+  "अनुमान बनाम वास्तविक": "Forecast vs actual",
+};
+
+const MORE_TRANSLATIONS: Record<string, readonly [string, string]> = {
+  Notifications: ["सूचनाएँ", "सूचना"],
+  "4 min": ["4 मिनट", "4 मिनिटे"],
+  "Mon": ["सोम", "सोम"], "Tue": ["मंगल", "मंगळ"], "Wed": ["बुध", "बुध"],
+  "Thu": ["गुरु", "गुरु"], "Fri": ["शुक्र", "शुक्र"], "Sat": ["शनि", "शनि"], "Sun": ["रवि", "रवि"],
+  "Last scan 4m ago": ["आखिरी जाँच 4 मिनट पहले", "शेवटची तपासणी 4 मिनिटांपूर्वी"],
+  "Soil Health": ["मिट्टी का स्वास्थ्य", "मातीचे आरोग्य"],
+  "मिट्टी की नमी": ["मिट्टी की नमी", "मातीतील ओलावा"],
+  "जल उपयोग": ["पानी का उपयोग", "पाण्याचा वापर"],
+  "मौसम": ["मौसम", "हवामान"],
+  "कीट अलर्ट": ["कीट चेतावनी", "किडींचा इशारा"],
+  "गतिविधि सारांश": ["गतिविधि का सारांश", "कामकाजाचा सारांश"],
+  NDVI: ["NDVI", "NDVI"],
+  "Oct 12 – 18": ["12–18 अक्टूबर", "12–18 ऑक्टोबर"],
+  "Wheat HD-2967": ["गेहूँ HD-2967", "गहू HD-2967"],
+  "Plot B · East": ["खेत B · पूर्व", "प्लॉट B · पूर्व"],
+  "Plot C · North": ["खेत C · उत्तर", "प्लॉट C · उत्तर"],
+  "Plot A · South": ["खेत A · दक्षिण", "प्लॉट A · दक्षिण"],
+  "Zone A · Wheat": ["क्षेत्र A · गेहूँ", "विभाग A · गहू"],
+  "Zone B · Tomato": ["क्षेत्र B · टमाटर", "विभाग B · टोमॅटो"],
+  "Zone C · Cotton": ["क्षेत्र C · कपास", "विभाग C · कापूस"],
+  "Zone D · Maize": ["क्षेत्र D · मक्का", "विभाग D · मका"],
+  "Plot B": ["खेत B", "प्लॉट B"], "Plot A": ["खेत A", "प्लॉट A"], "Plot C": ["खेत C", "प्लॉट C"],
+  "Rabi": ["रबी", "रब्बी"], "Weather Sunny": ["मौसम साफ़", "हवामान स्वच्छ"],
+};
+
 export function translateText(text: string, language: AppLanguage): string {
-  if (language === "en") return text;
-  const translated = TRANSLATIONS[text.trim()];
-  if (!translated) return text;
+  const key = text.trim();
   const leadingSpace = text.match(/^\s*/)?.[0] ?? "";
   const trailingSpace = text.match(/\s*$/)?.[0] ?? "";
+  if (language === "en") {
+    const english = ENGLISH_TRANSLATIONS[key];
+    return english ? `${leadingSpace}${english}${trailingSpace}` : text;
+  }
+  const translated = TRANSLATIONS[key] ?? MORE_TRANSLATIONS[key];
+  if (!translated) return text;
   const value = translated[language === "hi" ? 0 : 1];
   return `${leadingSpace}${value}${trailingSpace}`;
 }
